@@ -107,7 +107,7 @@ def build(n):
         (g(-6, -10, .8, rocky()), "Rocky", "He sends far too many letters!", "The overload generator"),
     ]
     found = ("Which check should come first, so real letters get through?",
-             f"A saved simulation: {n['times']} junk bundles for every real one, and a processor {n['factor']} times slower than one laptop core.",
+             f"A saved simulation: {n['times']} junk bundles for every real one, and a processor {n['factor']} times slower than one laptop core. The exact numbers are {n['exact']}.",
              [storykit.card(satellite("sad", GREY), "No checks", f"{n['off']} of 100 letters", "Checks turned off"),
               storykit.card(g(0, -120, 1.6, seal()), "Slow gold seal first", f"{n['first']} of 100 letters", "Signature check first"),
               storykit.card(sticker(), "Quick sticker first", f"{n['best']} of 100 letters", "Signature check last, with allowances")])

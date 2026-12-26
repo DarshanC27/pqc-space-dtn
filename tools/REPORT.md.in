@@ -153,7 +153,17 @@ The second column was a surprise. An allowance that looks only at the claimed se
 | 6 | {{nokey_mixed_6_10}} | {{nokey_mixed_6_25}} | {{nokey_mixed_6_50}} | {{nokey_mixed_6_100}} | {{nokey_mixed_6_200}} |
 | 12 | {{nokey_mixed_12_10}} | {{nokey_mixed_12_25}} | {{nokey_mixed_12_50}} | {{nokey_mixed_12_100}} | {{nokey_mixed_12_200}} |
 
-A batch has to be larger than the traffic between two contacts, which is {{an_hour}} messages for each hour of the gap. The rule for a missing key was chosen before the run: an urgent message uses the rover's backup key at once and is marked "less protected", and every other message waits. With a contact every 12 hours and 100 keys in a batch, {{backup_mixed_12_100}}% of the messages were marked "less protected", and the others that had to wait did so for {{hours_mixed_12_100}} hours on average. No one-time key was used twice in any of the {{key_runs}} runs ({{key_twice}} cases).
+A batch has to be larger than the traffic between two contacts, which is {{an_hour}} messages for each hour of the gap.
+
+The table is for the rule that I chose before the runs: when no one-time key is left, an urgent message uses the rover's backup key at once and is marked "less protected", and every other message waits. With a contact every 12 hours and 100 keys in a batch, there are 120 messages between two contacts. The rule decides what the shortage looks like:
+
+| Rule when no key is left | Found no one-time key (%) | Marked "less protected" (%) | Mean wait for a key (hours) |
+|---|---|---|---|
+| Every message waits | {{nokey_wait_12_100}} | {{backup_wait_12_100}} | {{hours_wait_12_100}} |
+| Every message uses the backup key | {{nokey_backup_12_100}} | {{backup_backup_12_100}} | {{hours_backup_12_100}} |
+| Urgent messages use the backup key, the others wait | {{nokey_mixed_12_100}} | {{backup_mixed_12_100}} | {{hours_mixed_12_100}} |
+
+Waiting makes a small shortage look large: the messages that wait take the keys of the next batch, and then the next messages have to wait too. No one-time key was used twice in any of the {{key_runs}} runs ({{key_twice}} cases).
 
 ### The live network
 

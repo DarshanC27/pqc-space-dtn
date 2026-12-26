@@ -1,0 +1,67 @@
+50 passed, 1 failed, 0 skipped
+
+passed  test_format: Bundles that break a rule of RFC 9171 are refused, each for its own reason (0.0 s)
+passed  test_format: 2,000 random values are encoded exactly as the cbor2 library does, and both read them back (0.0 s)
+passed  test_format: A value has one allowed encoding: long forms, unsorted or repeated keys, tags and extra bytes are refused (0.0 s)
+passed  test_format: The CRC functions give the published check values (0.0 s)
+passed  test_format: The four example bundles of the BPSec COSE draft are read, and written back byte for byte (0.0 s)
+passed  test_format: 20,000 randomly damaged bundles: each is refused cleanly, or was still in the one allowed form (0.7 s)
+passed  test_format: A bundle survives a round trip, with each CRC type and payloads from 0 bytes to 100 KB (0.0 s)
+passed  test_live: The overload generator refuses every address outside 10.77.5.0/24, and everything that is not a plain address (0.0 s)
+passed  test_live: It refuses to run on a machine that has a route to anywhere but the lab (0.0 s)
+passed  test_live: It refuses before it opens any connection, and it refuses more than 5,000 bundles (0.0 s)
+passed  test_live: In the live network every message arrived exactly once, no junk got past relay 1, and all accounts add up (0.0 s)
+passed  test_live: In the live network relay 1 dropped every junk bundle, for four different reasons (0.0 s)
+passed  test_live: In the live network an urgent message found no one-time key and went at once, marked as less protected (0.0 s)
+passed  test_pages: What the report says in words is true for every saved run, not only on average (0.0 s)
+passed  test_pages: README, REPORT, project.json, both pages and the picture are exactly what the saved results give (0.7 s)
+FAILED  test_pages: Every file that README and REPORT link to exists  [Lists differ: ['results/tests.txt'] != []] (0.0 s)
+passed  test_pages: The pages load nothing from outside (0.0 s)
+passed  test_pages: The story shows the eleven steps of the data flow, each with its own arrow (0.0 s)
+passed  test_relay: The account check notices one bundle too many, one too few, one dropped without a count, and a drop without a known reason (0.0 s)
+passed  test_relay: received = passed on + delivered + dropped + stored, after every single step of 300 random days (0.2 s)
+passed  test_relay: An allowance lets a sender through at its own rate, whatever others do (0.0 s)
+passed  test_relay: If the allowance looks only at the sender that a bundle claims to have, a bad neighbour uses up the real sender's allowance (0.0 s)
+passed  test_relay: The second copy of a bundle is dropped; a forged bundle that borrows the id of a real one does not block the real one (0.0 s)
+passed  test_relay: Each rule drops the bundle that breaks it, and saves the right reason; a good bundle is stored (0.0 s)
+passed  test_relay: A full input queue refuses new bundles; a full store gives up its least important ones, and the accounts still add up (0.0 s)
+passed  test_relay: The label that says "real" or "junk" is only for the statistics: no check looks at it (0.0 s)
+passed  test_relay: The checks run in the chosen order and stop at the first failure (0.0 s)
+passed  test_relay: The earliest arrival comes from the timetable alone (0.0 s)
+passed  test_relay: A stored bundle whose lifetime ends is dropped with that reason, not sent (0.0 s)
+passed  test_security: Taking out, adding or swapping a block breaks the signature: also the encrypted payload of another bundle (0.0 s)
+passed  test_security: A batch of keys that is not well formed is refused as a whole (0.0 s)
+passed  test_security: Every byte of a bundle was changed in turn, and every bit outside the long random fields. The relay refused all but 4 bits, which RFC 9172 says to ignore; the signature alone also misses the three blocks that change at each hop (3.9 s)
+passed  test_security: Every byte of the encrypted payload and of its encryption block was changed in turn: decryption alone refused all but the same reserved bits (0.6 s)
+passed  test_security: Every one-time key is used once: the pool never gives it again, a second batch with the same keys adds none, and the rover deletes it (0.0 s)
+passed  test_security: The payload is not in the bytes that the relays see, and no relay holds a key that opens it (0.0 s)
+passed  test_security: When the keys run out: urgent messages use the backup key and are marked as less protected, the others wait (0.0 s)
+passed  test_security: Our bundles keep the rules of RFC 9172: no block is both signed and encrypted, no target has two signatures, and the encryption block is marked (0.0 s)
+passed  test_security: Our signed bytes are right: the ML-DSA-87 signature in example A.10 of the draft is valid, and changed ones are not (0.0 s)
+passed  test_security: A node with a real signing key can't sign in the name of another node, and an unknown key is refused (0.0 s)
+passed  test_security: A neighbour tag is only good for its own link, in its own direction, from its own sender (0.0 s)
+passed  test_security: Our tagged bytes are right: the HMAC-SHA-384 tags in examples A.1 (payload) and A.13 (primary block) come out the same (0.0 s)
+passed  test_simulation: A bundle that disappears between two nodes is noticed, although every node's own accounts still add up (0.0 s)
+passed  test_simulation: The accounts of every node and of the whole network add up in 60 different runs, overloaded or not (5.8 s)
+passed  test_simulation: The eleven steps of the picture all happen in one run (0.1 s)
+passed  test_simulation: At 100 times the normal traffic, turning the checks off is clearly worse, and so is putting the signature first (7.4 s)
+passed  test_simulation: Exact copies of real bundles: one of each is delivered, and all the others are dropped as duplicates (0.2 s)
+passed  test_simulation: In the key experiment no one-time key was ever used twice, in any run, and every message has met its fate (0.0 s)
+passed  test_simulation: A small overloaded network gives the same result with recorded verdicts as with real cryptography on every bundle (4.6 s)
+passed  test_simulation: The same seed gives the same result, down to the last count; another seed does not (0.9 s)
+passed  test_simulation: Running three saved experiments again gives the saved numbers (4.0 s)
+passed  test_simulation: Without overload every message with enough lifetime arrives exactly once, with every order of checks; the others are dropped as too old (0.4 s)
+
+--- test_links (test_pages.Pages.test_links)
+Traceback (most recent call last):
+  File "/work/tests/test_pages.py", line 43, in test_links
+    self.assertEqual([x for x in links if not x.startswith("https://") and not (ROOT / x).exists()], [], name)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['results/tests.txt'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'results/tests.txt'
+
+- ['results/tests.txt']
++ [] : README.md

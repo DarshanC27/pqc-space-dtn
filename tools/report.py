@@ -73,7 +73,7 @@ class Results:
 
 
 ALL = "signature, encryption and neighbour tag"
-no_key = lambda r: 100 * r["found_no_key"] / r["messages"]
+no_key = lambda r: 100 * (r["found_no_key"] + r["backup"]) / r["messages"]  # they waited, or they used the backup key
 no_key_drop = lambda r: 100 * sum(r["dropped"].values()) / r["messages"]
 
 
@@ -184,7 +184,7 @@ def results_page(r, n):
     rules = k.table(["Rule when no key is left", "Found no key (%)", "Less protected (%)", "Mean wait for a key (hours)", "Never delivered (%)"],
                     [(text, *(n[f"{what}_{rule}_12_{100}"] for what in ("nokey", "backup", "hours", "lost"))) for rule, text in
                      (("wait", "Everything waits"), ("backup", "Everything uses the backup key"), ("mixed", "Urgent messages use the backup key, the others wait"))],
-                    "One contact every 12 hours, 100 keys in a batch")
+                    "One contact every 12 hours, 100 keys in a batch, 120 messages between two contacts")
     ledger = r.live["ledgers"]
     live = k.table(["Node", "Received", "Passed on", "Delivered", "Dropped", "Still there"], [(name, v["received"], v["passed on"], v["delivered"], sum(v["dropped"].values()), v["still here"]) for name, v in
                    (("Ground station", ledger["ground"]), ("Relay 1", ledger["relay1"]), ("Relay 2", ledger["relay2"]), ("Rover", ledger["rover"]))], "The accounts of the last live run in containers")
@@ -203,6 +203,7 @@ def results_page(r, n):
         k.section(f"Protection adds about {n['extra_100']} bytes, whatever the payload", cost,
                   f"The signature block takes {n['signature_block']} bytes, the encryption block {n['encryption_block']} and the neighbour tag {n['tag_block']}."),
         k.section("One-time keys run out when a batch is smaller than the traffic between two contacts", ran_out, rules,
+                  "Waiting makes a small shortage look large: the messages that wait take the keys of the next batch, and then the next messages have to wait too.",
                   note=f"{n['an_hour']} messages an hour for {n['key_days']} days. The rover sends one batch of keys at each contact. {n['head_start']} batches were loaded before launch."),
         k.section("The same relay code works with real sockets and real cryptography", live,
                   f"{n['live_messages']} messages went from the ground station to the rover through two relays in separate containers, while the generator sent {n['live_junk']} junk bundles to relay 1. "
@@ -243,7 +244,8 @@ def texts(r, tests, date):
     out = {name: fill((ROOT / "tools" / f"{name}.in").read_text(encoding="utf-8"), n) for name in ("README.md", "REPORT.md")}
     out["project.json"] = json.dumps(project(r, n, tests, date), indent=2, ensure_ascii=False) + "\n"
     out["results.html"], out["docs/architecture.svg"] = results_page(r, n), architecture()
-    out["story.html"] = story.build({"times": 100, "factor": MAIN, "tag_times": n["tag_times"], "off": n["off"], "first": n["first"], "best": n["best"]})
+    whole = {key: 100 if n[key] == "100" else min(max(round(float(n[key])), 1), 99) for key in ("off", "first", "best")}  # for the child's sentence
+    out["story.html"] = story.build({"times": 100, "factor": MAIN, "tag_times": n["tag_times"], "exact": f"{n['off']}%, {n['first']}% and {n['best']}%", **whole})
     return out
 
 

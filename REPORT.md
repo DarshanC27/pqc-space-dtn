@@ -148,12 +148,22 @@ The second column was a surprise. An allowance that looks only at the claimed se
 
 | Hours between contacts | 10 keys in a batch | 25 | 50 | 100 | 200 |
 |---|---|---|---|---|---|
-| 1 | 6.4 | 0 | 0 | 0 | 0 |
-| 3 | 89.4 | 82.2 | 0 | 0 | 0 |
-| 6 | 89.4 | 87.7 | 73.1 | 0 | 0 |
-| 12 | 89.4 | 87.7 | 84.9 | 54.4 | 0 |
+| 1 | 7.1 | 0 | 0 | 0 | 0 |
+| 3 | 98.8 | 90.6 | 0 | 0 | 0 |
+| 6 | 98.8 | 96.9 | 80.7 | 0 | 0 |
+| 12 | 98.8 | 96.9 | 93.8 | 59.9 | 0 |
 
-A batch has to be larger than the traffic between two contacts, which is 10 messages for each hour of the gap. The rule for a missing key was chosen before the run: an urgent message uses the rover's backup key at once and is marked "less protected", and every other message waits. With a contact every 12 hours and 100 keys in a batch, 5.5% of the messages were marked "less protected", and the others that had to wait did so for 8.6 hours on average. No one-time key was used twice in any of the 300 runs (0 cases).
+A batch has to be larger than the traffic between two contacts, which is 10 messages for each hour of the gap.
+
+The table is for the rule that I chose before the runs: when no one-time key is left, an urgent message uses the rover's backup key at once and is marked "less protected", and every other message waits. With a contact every 12 hours and 100 keys in a batch, there are 120 messages between two contacts. The rule decides what the shortage looks like:
+
+| Rule when no key is left | Found no one-time key (%) | Marked "less protected" (%) | Mean wait for a key (hours) |
+|---|---|---|---|
+| Every message waits | 63.7 | 0 | 15.7 |
+| Every message uses the backup key | 12.9 | 12.9 | 0 |
+| Urgent messages use the backup key, the others wait | 59.9 | 5.5 | 8.6 |
+
+Waiting makes a small shortage look large: the messages that wait take the keys of the next batch, and then the next messages have to wait too. No one-time key was used twice in any of the 300 runs (0 cases).
 
 ### The live network
 
