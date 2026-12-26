@@ -1,0 +1,108 @@
+{
+ "ok": true,
+ "checks": {
+  "every message arrived exactly once": true,
+  "every node's accounts add up": true,
+  "the whole network's accounts add up": true,
+  "no junk got past relay 1": true,
+  "no one-time key was used twice": true
+ },
+ "messages": 6,
+ "junk": {
+  "forged": 240,
+  "broken": 30,
+  "insider": 240
+ },
+ "dropped": {
+  "relay1: bad neighbour tag": 240,
+  "relay1: bad signature": 188,
+  "relay1: malformed": 30,
+  "relay1: over its allowance": 52
+ },
+ "ledgers": {
+  "ground": {
+   "received": 8,
+   "passed on": 6,
+   "delivered": 2,
+   "dropped": {},
+   "still here": 0
+  },
+  "relay1": {
+   "received": 518,
+   "passed on": 8,
+   "delivered": 0,
+   "dropped": {
+    "bad neighbour tag": 240,
+    "bad signature": 188,
+    "malformed": 30,
+    "over its allowance": 52
+   },
+   "still here": 0
+  },
+  "relay2": {
+   "received": 8,
+   "passed on": 8,
+   "delivered": 0,
+   "dropped": {},
+   "still here": 0
+  },
+  "rover": {
+   "received": 8,
+   "passed on": 2,
+   "delivered": 6,
+   "dropped": {},
+   "still here": 0
+  }
+ },
+ "opened": [
+  {
+   "message": "Drive 3 metres north and stop.",
+   "bytes": 30,
+   "key": "one-time key"
+  },
+  {
+   "message": "Point the antenna at relay 2.",
+   "bytes": 29,
+   "key": "less protected"
+  },
+  {
+   "message": "Send yesterday's battery log.",
+   "bytes": 29,
+   "key": "one-time key"
+  },
+  {
+   "message": "New camera settings: ",
+   "bytes": 991,
+   "key": "one-time key"
+  },
+  {
+   "message": "Software note 41: ",
+   "bytes": 998,
+   "key": "one-time key"
+  },
+  {
+   "message": "Map tile 17: ",
+   "bytes": 10000,
+   "key": "one-time key"
+  }
+ ],
+ "found no key": 1,
+ "busy seconds": {
+  "ground": 0.01,
+  "relay1": 4.0,
+  "relay2": 0.14,
+  "rover": 0.17
+ },
+ "settings": {
+  "network seconds in a real second": 60,
+  "processor factor": 10,
+  "junk a real second": 120
+ },
+ "story": [
+  "  ok  every message arrived exactly once",
+  "  ok  every node's accounts add up",
+  "  ok  the whole network's accounts add up",
+  "  ok  no junk got past relay 1",
+  "  ok  no one-time key was used twice"
+ ]
+}
