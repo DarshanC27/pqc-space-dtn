@@ -133,7 +133,7 @@ def numbers(r, tests, date):
                 n[f"hours_{rule}_{gap}_{batch}"] = k.num(round(r.key_mean(rule, gap, batch, lambda x: x["mean_wait_hours"]), 1))
     live = r.live
     n |= {"live_messages": live["messages"], "live_junk": sum(live["junk"].values()), "live_factor": live["settings"]["processor factor"],
-          "live_nokey": live["found no key"], "live_checks": sum(live["checks"].values())}
+          "live_waited": live["found no key"], "live_marked": sum(o["key"] == "less protected" for o in live["opened"]), "live_checks": sum(live["checks"].values())}
     for reason in ("bad neighbour tag", "bad signature", "malformed", "over its allowance", "input queue full"):
         n[f"live {reason}"] = live["dropped"].get(f"relay1: {reason}", 0)
     return n

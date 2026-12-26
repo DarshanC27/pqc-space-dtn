@@ -155,7 +155,7 @@ The second column was a surprise. An allowance that looks only at the claimed se
 
 A batch has to be larger than the traffic between two contacts, which is {{an_hour}} messages for each hour of the gap.
 
-The table is for the rule that I chose before the runs: when no one-time key is left, an urgent message uses the rover's backup key at once and is marked "less protected", and every other message waits. With a contact every 12 hours and 100 keys in a batch, there are 120 messages between two contacts. The rule decides what the shortage looks like:
+The table above is for the rule that I chose before the runs: when no one-time key is left, an urgent message uses the rover's backup key at once and is marked "less protected", and every other message waits. With a contact every 12 hours and 100 keys in a batch, there are 120 messages between two contacts. The rule decides what the shortage looks like:
 
 | Rule when no key is left | Found no one-time key (%) | Marked "less protected" (%) | Mean wait for a key (hours) |
 |---|---|---|---|
@@ -167,7 +167,7 @@ Waiting makes a small shortage look large: the messages that wait take the keys 
 
 ### The live network
 
-The same relay code also ran in six containers on two internal networks, with real sockets and real cryptography. {{live_messages}} messages crossed both relays while the generator sent {{live_junk}} junk bundles to relay 1. All messages arrived once. Relay 1 dropped all the junk: {{live bad neighbour tag}} for a bad tag, {{live bad signature}} for a bad signature, {{live over its allowance}} over the allowance, {{live malformed}} malformed and {{live input queue full}} because its queue was full. {{live_nokey}} message found no one-time key and went at once, marked "less protected". The run is saved in [results/live.json](results/live.json).
+The same relay code also ran in six containers on two internal networks, with real sockets and real cryptography. {{live_messages}} messages crossed both relays while the generator sent {{live_junk}} junk bundles to relay 1. All messages arrived once. Relay 1 dropped all the junk: {{live bad neighbour tag}} for a bad tag, {{live bad signature}} for a bad signature, {{live over its allowance}} over the allowance, {{live malformed}} malformed, and {{live input queue full}} because its queue was full. The ground station had fewer one-time keys than messages, on purpose: {{live_marked}} urgent message went at once with the backup key, marked "less protected", and {{live_waited}} other message waited for the next batch of keys. The run is saved in [results/live.json](results/live.json).
 
 ## Limits
 

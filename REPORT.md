@@ -155,7 +155,7 @@ The second column was a surprise. An allowance that looks only at the claimed se
 
 A batch has to be larger than the traffic between two contacts, which is 10 messages for each hour of the gap.
 
-The table is for the rule that I chose before the runs: when no one-time key is left, an urgent message uses the rover's backup key at once and is marked "less protected", and every other message waits. With a contact every 12 hours and 100 keys in a batch, there are 120 messages between two contacts. The rule decides what the shortage looks like:
+The table above is for the rule that I chose before the runs: when no one-time key is left, an urgent message uses the rover's backup key at once and is marked "less protected", and every other message waits. With a contact every 12 hours and 100 keys in a batch, there are 120 messages between two contacts. The rule decides what the shortage looks like:
 
 | Rule when no key is left | Found no one-time key (%) | Marked "less protected" (%) | Mean wait for a key (hours) |
 |---|---|---|---|
@@ -167,7 +167,7 @@ Waiting makes a small shortage look large: the messages that wait take the keys 
 
 ### The live network
 
-The same relay code also ran in six containers on two internal networks, with real sockets and real cryptography. 6 messages crossed both relays while the generator sent 510 junk bundles to relay 1. All messages arrived once. Relay 1 dropped all the junk: 240 for a bad tag, 188 for a bad signature, 52 over the allowance, 30 malformed and 0 because its queue was full. 1 message found no one-time key and went at once, marked "less protected". The run is saved in [results/live.json](results/live.json).
+The same relay code also ran in six containers on two internal networks, with real sockets and real cryptography. 6 messages crossed both relays while the generator sent 510 junk bundles to relay 1. All messages arrived once. Relay 1 dropped all the junk: 240 for a bad tag, 188 for a bad signature, 52 over the allowance, 30 malformed, and 0 because its queue was full. The ground station had fewer one-time keys than messages, on purpose: 1 urgent message went at once with the backup key, marked "less protected", and 1 other message waited for the next batch of keys. The run is saved in [results/live.json](results/live.json).
 
 ## Limits
 
