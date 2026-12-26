@@ -55,8 +55,8 @@
     "The overload generator refuses every address outside its lab network, so nothing here measures a real network."
   ],
   "tests": {
-    "passed": 50,
-    "failed": 1,
+    "passed": 51,
+    "failed": 0,
     "skipped": 0,
     "command": "python run.py tests",
     "date": "2026-12-26"

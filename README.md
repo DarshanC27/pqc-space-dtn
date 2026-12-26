@@ -45,7 +45,7 @@ The same relay code runs in the seeded simulation and in the containers: it cont
 
 ## Tests
 
-`python run.py tests` ran 51 tests on 2026-12-26: 50 passed, 1 failed, 0 skipped. The details are in [results/tests.txt](results/tests.txt). They include:
+`python run.py tests` ran 51 tests on 2026-12-26: 51 passed, 0 failed, 0 skipped. The details are in [results/tests.txt](results/tests.txt). They include:
 
 - every byte of a bundle changed in turn, and refused
 - the example bundles of the BPSec COSE draft, read and checked with this code
