@@ -107,7 +107,9 @@ class Simulation:
         """Every node's ledger, and then the network as a whole."""
         for n in self.nodes.values():
             n.ledger.check(n.still_here)
-        made = sum(n.ledger.received for n in self.nodes.values()) - sum(n.ledger.passed_on for n in self.nodes.values()) + self.in_flight
+        # What was made is counted where it was made, not from the ledgers. Otherwise this check could never fail: a
+        # bundle that vanished between two nodes would be missing on both sides.
+        made = self.outside + sum(n.made for n in self.nodes.values())
         gone = sum(n.ledger.delivered + sum(n.ledger.dropped.values()) + n.still_here for n in self.nodes.values()) + self.in_flight
         if made != gone:
             raise AccountingError(f"{made} bundles were made and {gone} are accounted for")

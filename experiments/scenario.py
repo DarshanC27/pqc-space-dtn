@@ -45,7 +45,12 @@ def messages(seed, passes, contacts, scale=1.0):
 
 
 class Junk:
-    """Overload traffic for relay 1 while the ground station can see it, `times` as much as the real traffic."""
+    """Overload traffic for relay 1 while the ground station can see it, `times` as much as the real traffic.
+
+    kind "outsider": forged bundles (95%) and broken ones (5%), from somebody without a tag key
+         "insider":  forged bundles with a valid tag, from the neighbour station 2
+         "copies":   exact copies of real bundles that were overheard on the link
+    """
 
     def __init__(self, sim, seed, times, kind, sizes, contacts, make=None, scale=1.0):
         self.sim, self.rng, self.kind, self.sizes, self.make = sim, random.Random(f"{seed}-junk"), kind, sizes, make
@@ -54,13 +59,9 @@ class Junk:
             for c in contacts:
                 if c.joins("ground", "relay1"):
                     sim.at(c.start + self._gap(), self._send, c)
-        crossing = sim.nodes["ground"].work.crossing
-
-        def listen(a):  # the generator overhears the ground station, and later sends exact copies
-            if len(self.heard) < 500:
-                self.heard.append(a)
-            return crossing(a)
-        sim.nodes["ground"].work.crossing = listen
+        if kind == "copies":
+            crossing = sim.nodes["ground"].work.crossing
+            sim.nodes["ground"].work.crossing = lambda a: (self.heard.append(a), crossing(a))[1]
 
     def _gap(self):
         return 1 + round(self.rng.expovariate(self.per_second) * SECOND)
@@ -71,12 +72,11 @@ class Junk:
             return
         kind = self.kind
         if kind == "outsider":
-            pick = self.rng.random()
-            kind = "forged" if pick < 0.9 else "copy" if pick < 0.95 else "broken"
-            if kind == "copy" and not self.heard:
-                kind = "forged"
+            kind = "forged" if self.rng.random() < 0.95 else "broken"
+        if kind == "copies" and not self.heard:
+            return self.sim.at(now + self._gap(), self._send, c)
         self.count += 1
-        if kind == "copy":
+        if kind == "copies":
             a = self.heard[self.rng.randrange(len(self.heard))]
             if self.make:
                 a = Arrival(a.size, wire=a.wire, label="junk")
@@ -106,9 +106,10 @@ def exact_sizes():
     return found | {kind: len(forger.wire(kind, 1000, 1_000_001, LIFETIME // 1000)) for kind in Forger.KINDS}
 
 
-def run(order, times, factor, seed, costs, sizes, kind="outsider", by_neighbour=True, passes=2, real=None, forger=None, scale=1.0, queue=200):
+def run(order, times, factor, seed, costs, sizes, kind="outsider", by_neighbour=True, passes=2, real=None, forger=None, scale=1.0, queue=200,
+        contacts=None, traffic=None):
     """One simulated run. With `real` (common.RealNodes) every bundle is real; without it, verdicts are recorded ones."""
-    contacts = list(timetable(passes))
+    contacts = contacts or list(timetable(passes))
     pool = real.pool if real else onetime.KeyPool("backup")
     pool.add(("backup", None), []) if not real else None  # these runs are not about running out of keys: see keys.py
     work = {n: real.at[n] if real else Recorded(n, sizes, pool if n == "ground" else None) for n in ROUTES}
@@ -119,7 +120,7 @@ def run(order, times, factor, seed, costs, sizes, kind="outsider", by_neighbour=
         make = {"ground": Ground, "rover": Rover}.get(name, Node)
         nodes.append(make(name, work[name], checks, routes, allowance, queue_limit=queue))
     sim = Simulation(nodes, contacts, costs, {n: factor if n in SPACE_NODES else 1 for n in ROUTES})
-    traffic = messages(seed, passes, contacts, scale)
+    traffic = traffic or messages(seed, passes, contacts, scale)
     for m in traffic:
         sim.at(m.created, lambda m=m: (nodes[0].submit(m, sim.now), sim.wake(nodes[0])))
     junk = Junk(sim, seed, times, kind, sizes, contacts, forger, scale)
@@ -137,7 +138,6 @@ def summary(sim, traffic, passes=2):
     for (label, node, fate), n in sorted(sim.fates.items(), key=str):
         if fate != "delivered":
             dropped.setdefault(label, {})[f"{node}: {fate}"] = n
-    # An exact copy of a real bundle can take its place, and that is fine: what counts is that each message arrives once.
     return {"real": len(traffic), "junk": sim.outside, "delivered": len(arrived), "twice": sum(len(v) > 1 for v in arrived.values()),
             "share": round(len(arrived) / len(traffic), 6), "relay1_busy_junk": round(junk_time / window, 4),
             "relay1_busy_real": round(real_time / window, 4), "dropped": dropped, "accounts": accounts}

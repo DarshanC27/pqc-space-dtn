@@ -35,7 +35,7 @@ class RealNodes:
         self.pool = onetime.KeyPool("backup")
         self.pool.add((self.keys.backup_name, self.keys.backup.public_key()), [])
         self.at = {n: work.Real(s) for n, s in self.secrets.items()}
-        self.at["rover"].keys, self.number = self.keys, 0
+        self.at["ground"].pool, self.at["rover"].keys, self.number = self.pool, self.keys, 0
 
     def message(self, payload, priority=1, created=0, lifetime=10**12, label="real"):
         """A protected bundle as relay 1 receives it."""

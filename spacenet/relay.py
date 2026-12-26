@@ -144,6 +144,7 @@ class Node:
         self.queue_limit, self.max_size, self.max_lifetime = queue_limit, max_size, max_lifetime
         self.queue, self.store, self.seen, self.ledger = deque(), Store(store_limit), {}, Ledger()
         self.current = None   # the bundle being checked, and what will happen to it
+        self.made = 0         # bundles that began their journey here
         self.watch = None     # called as watch(node name, fate, bundle), for statistics
         self.stages = {"basic": self._basic, "tag": self._tag, "allowance": self._allowance, "signature": self._signature}
 
@@ -260,12 +261,12 @@ class Ground(Node):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.waiting, self.count, self.short_of_keys = [], 0, 0
+        self.waiting, self.short_of_keys = [], 0
 
     def submit(self, m, now):
         self.ledger.received += 1
-        self.count += 1
-        m = m._replace(number=self.count)
+        self.made += 1
+        m = m._replace(number=self.made)
         if not self._protect(m, now):
             self.short_of_keys += 1
             self.waiting.append(m)
@@ -301,12 +302,11 @@ class Ground(Node):
 
 class Rover(Node):
     """The receiver. It sends batches of one-time keys ahead."""
-    batches = 0
 
     def send_keys(self, count, now, lifetime=30 * 86400 * SECOND):
-        self.batches += 1
+        self.made += 1
         self.ledger.received += 1
-        self.launch(self.work.make_batch(count, self.batches, now, lifetime), now)
+        self.launch(self.work.make_batch(count, self.made, now, lifetime), now)
 
 
 class Message(NamedTuple):

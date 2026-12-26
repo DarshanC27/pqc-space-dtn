@@ -69,7 +69,7 @@ def one(job):
             "one_time": sum(c == ONE_TIME for c in protected), "backup": sum(c != ONE_TIME for c in protected),
             "waited": len(late), "mean_wait_hours": round(sum(late) / len(late) / HOUR, 3) if late else 0,
             "dropped": {f"{n.name}: {k}": v for n in nodes for k, v in sorted(n.ledger.dropped.items())},
-            "still_here": sum(n.still_here for n in nodes), "key_used_twice": used_twice, "key_batches": rover.batches}
+            "still_here": sum(n.still_here for n in nodes), "key_used_twice": used_twice, "key_batches": rover.made}
 
 
 def start(found):
