@@ -9,8 +9,8 @@ A simulated space network that protects every bundle with ML-KEM-768 and ML-DSA-
 ## What it found
 
 - **Check the signature last.** With 100 junk bundles for every real one, {{best}}% of the real messages arrived when quick checks came first and each sender had an allowance. With the signature check first, {{first}}% arrived. With the checks off, {{off}}%.
-- **A quick tag is not enough.** When one neighbour with a valid tag key sent the junk, {{bad_none}}% arrived. An allowance for each sender behind each neighbour brought that to {{bad_neighbour}}%. An allowance that believes the sender's name on the bundle gave {{bad_claimed}}%.
-- **Every order has a breaking point.** The numbers above are for a processor {{main}} times slower than one laptop core. At 200 times slower, the best order delivered {{best_100_200}}% in the same flood.
+- **A wrong allowance is worse than none.** When one neighbour with a valid tag key sent the junk, {{bad_none}}% arrived without allowances. An allowance for each sender behind each neighbour brought that to {{bad_neighbour}}%. An allowance that believes the sender's name on the bundle brought it down to {{bad_claimed}}%.
+- **It depends on the processor.** These numbers are for one that is {{main}} times slower than a laptop core. At 10 times slower, every order with checks delivered {{first_100_10}}%. At 200 times slower, the best order delivered {{best_100_200}}%.
 - **Protection adds about {{extra_100}} bytes to each bundle**, whatever the payload: {{extra_pct_100}}% more for 100 bytes and {{extra_pct_1m}}% more for 1 MB.
 
 ## Run it

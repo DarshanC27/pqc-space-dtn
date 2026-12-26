@@ -1,0 +1,132 @@
+{
+ "computer": "AMD Ryzen 7 5700U with Radeon Graphics",
+ "link": "1 Mbit/s",
+ "rows": [
+  {
+   "payload": 100,
+   "protection": "no protection",
+   "bundle": 194,
+   "extra": 0,
+   "link_ms": 1.552,
+   "send_us": 32.039,
+   "check_us": null,
+   "open_us": null
+  },
+  {
+   "payload": 100,
+   "protection": "ML-DSA-65 signature",
+   "bundle": 3560,
+   "extra": 3366,
+   "link_ms": 28.48,
+   "send_us": 363.392,
+   "check_us": 219.571,
+   "open_us": null
+  },
+  {
+   "payload": 100,
+   "protection": "signature and ML-KEM-768 encryption",
+   "bundle": 4760,
+   "extra": 4566,
+   "link_ms": 38.08,
+   "send_us": 486.334,
+   "check_us": 207.594,
+   "open_us": 105.764
+  },
+  {
+   "payload": 100,
+   "protection": "signature, encryption and neighbour tag",
+   "bundle": 4890,
+   "extra": 4696,
+   "link_ms": 39.12,
+   "send_us": 511.581,
+   "check_us": 230.706,
+   "open_us": 129.491
+  },
+  {
+   "payload": 10000,
+   "protection": "no protection",
+   "bundle": 10095,
+   "extra": 0,
+   "link_ms": 80.76,
+   "send_us": 38.662,
+   "check_us": null,
+   "open_us": null
+  },
+  {
+   "payload": 10000,
+   "protection": "ML-DSA-65 signature",
+   "bundle": 13461,
+   "extra": 3366,
+   "link_ms": 107.688,
+   "send_us": 427.094,
+   "check_us": 237.045,
+   "open_us": null
+  },
+  {
+   "payload": 10000,
+   "protection": "signature and ML-KEM-768 encryption",
+   "bundle": 14661,
+   "extra": 4566,
+   "link_ms": 117.288,
+   "send_us": 558.509,
+   "check_us": 263.225,
+   "open_us": 124.988
+  },
+  {
+   "payload": 10000,
+   "protection": "signature, encryption and neighbour tag",
+   "bundle": 14791,
+   "extra": 4696,
+   "link_ms": 118.328,
+   "send_us": 717.161,
+   "check_us": 272.045,
+   "open_us": 126.099
+  },
+  {
+   "payload": 1000000,
+   "protection": "no protection",
+   "bundle": 1000097,
+   "extra": 0,
+   "link_ms": 8000.776,
+   "send_us": 432.286,
+   "check_us": null,
+   "open_us": null
+  },
+  {
+   "payload": 1000000,
+   "protection": "ML-DSA-65 signature",
+   "bundle": 1003463,
+   "extra": 3366,
+   "link_ms": 8027.704,
+   "send_us": 5201.827,
+   "check_us": 4063.999,
+   "open_us": null
+  },
+  {
+   "payload": 1000000,
+   "protection": "signature and ML-KEM-768 encryption",
+   "bundle": 1004663,
+   "extra": 4566,
+   "link_ms": 8037.304,
+   "send_us": 7574.946,
+   "check_us": 4573.259,
+   "open_us": 519.503
+  },
+  {
+   "payload": 1000000,
+   "protection": "signature, encryption and neighbour tag",
+   "bundle": 1004793,
+   "extra": 4696,
+   "link_ms": 8038.344,
+   "send_us": 10669.108,
+   "check_us": 4563.19,
+   "open_us": 517.827
+  }
+ ],
+ "blocks": {
+  "encryption block (ML-KEM-768 ciphertext inside)": 1182,
+  "signature block (ML-DSA-65 inside)": 3373,
+  "neighbour tag block (HMAC-SHA-384 inside)": 112,
+  "AES-GCM tag added to the payload": 16
+ }
+}

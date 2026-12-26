@@ -116,11 +116,17 @@ The junk is well formed but has no valid tag (95%), or is cut in half (5%). Real
 | | 10 | {{off_10_200}} | {{first_10_200}} | {{last_10_200}} | {{best_10_200}} |
 | | 100 | {{off_100_200}} | {{first_100_200}} | {{last_100_200}} | {{best_100_200}} |
 
-With the checks off, the processor is not the problem: the junk is stored, passed on, and fills the store and the next link.
+Without junk, and with one junk bundle for each real one, every order delivered everything. The order starts to matter when the junk needs more processor time than there is:
 
-The best order has a breaking point too. To refuse a junk bundle without a valid tag, a relay has to read it and check its tag. At {{main}} times slower, {{cap signature last 50}} of them a second use up the whole processor. With the signature first, {{cap signature first 50}} are enough. At 200 times slower the numbers are {{cap signature last 200}} and {{cap signature first 200}}, and the flood has about 500 a second.
+- **At 10 times slower** the order made no difference. Even with the signature first, the relay could keep up with 100 junk bundles to 1.
+- **At {{main}} times slower** the signature check uses up the processor. To refuse a junk bundle, a relay that checks the signature first can handle {{cap signature first 50}} a second, and one that checks it last can handle {{cap signature last 50}}. The flood has about 500 a second.
+- **At 200 times slower** those limits are {{cap signature first 200}} and {{cap signature last 200}} a second, so the best order lost messages too. A quick check moves the breaking point, but does not remove it.
 
-When the relay runs the whole Python program instead ({{main}} times slower, 100 to 1), the shares are {{off_python}}, {{first_python}}, {{last_python}} and {{best_python}}: reading a bundle in Python costs so much that the order of the checks matters less.
+Allowances did not help against this junk, and did no harm: it never gets past the tag.
+
+With the checks off, the relay stores junk like real traffic. The junk claims to be urgent, so it pushes real messages out of the store. At 10 and {{main}} times slower, every lost message was lost for that reason.
+
+When the relay runs the whole Python program instead of compiled code ({{main}} times slower, 100 to 1), the four shares are {{off_python}}, {{first_python}}, {{last_python}} and {{best_python}}. Only reading a bundle already takes {{read_python}} microseconds then, so the quick checks save less.
 
 ### (d) One bad neighbour
 
@@ -132,7 +138,9 @@ Now the junk comes from a second neighbour with a valid tag key, and claims to b
 | 50 times slower | {{bad_none_100_50}} | {{bad_claimed_100_50}} | {{bad_neighbour_100_50}} |
 | 200 times slower | {{bad_none_100_200}} | {{bad_claimed_100_200}} | {{bad_neighbour_100_200}} |
 
-The tag now passes, so every junk bundle reaches the signature check. An allowance stops that, but only if it is kept for each neighbour. An allowance that looks at the claimed sender alone can be used up by the junk, and then the relay refuses the real sender.
+The tag now passes, so without an allowance every junk bundle reaches the signature check, and the relay is back at the breaking point of "signature first".
+
+The second column was a surprise. An allowance that looks only at the claimed sender is worse than none: the junk claims to come from the ground station, uses up the ground station's allowance, and then the relay refuses the real ground station. This needs much less junk. With 10 junk bundles for each real one, and a processor only 10 times slower, {{bad_claimed_10_10}}% arrived, against {{bad_none_10_10}}% without any allowance. The claimed sender is not proven until the signature is checked. The neighbour is, as soon as the tag is.
 
 ### (c) One-time keys
 

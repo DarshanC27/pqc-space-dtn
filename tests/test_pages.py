@@ -18,6 +18,23 @@ class Pages(unittest.TestCase):
         made = report.texts(report.Results(ROOT / "results"), (t["passed"], t["failed"], t["skipped"]), t["date"])
         self.assertEqual([name for name, text in made.items() if (ROOT / name).read_text(encoding="utf-8") != text], [])
 
+    def test_claims_in_words(self):
+        """What the report says in words is true for every saved run, not only on average"""
+        rows = [r for r in json.loads((ROOT / "results" / "overload.json").read_text(encoding="utf-8"))["rows"] if r["profile"] == "compiled"]
+        pick = lambda **want: [r for r in rows if all(r[k] == v for k, v in want.items())]
+        self.assertEqual({r["share"] for r in rows if r["times"] <= 1}, {1})                       # little junk: every order delivers everything
+        self.assertEqual({r["share"] for r in pick(factor=10, kind="outsider") if r["order"] != "checks off"}, {1})  # a fast processor: the order does not matter
+        for r in pick(kind="outsider", factor=50, times=100) + pick(kind="outsider", factor=10, times=100):
+            if r["order"] == "checks off":
+                self.assertEqual(set(r["dropped"]["real"]), {"relay1: store full"})
+        for a, b in zip(pick(kind="outsider", order="signature last"), pick(kind="outsider", order="signature last, allowances")):
+            self.assertLess(abs(a["share"] - b["share"]), 0.03)                                     # an allowance does nothing against junk without a tag
+        for times in (10, 100):
+            for factor in (10, 50, 200):
+                claimed, none = (max(r["share"] for r in pick(kind="insider", times=times, factor=factor, order=o, by_neighbour=b))
+                                 for o, b in (("signature last, allowances", False), ("signature last", True)))
+                self.assertLess(claimed, none)                                                      # believing the claimed sender is worse than no allowance
+
     def test_links(self):
         """Every file that README and REPORT link to exists"""
         for name in ("README.md", "REPORT.md"):
