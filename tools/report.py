@@ -135,8 +135,8 @@ def numbers(r, tests, date):
 
 
 def fill(text, n):
-    """Put the numbers into a text. An unknown name is an error."""
-    out = re.sub(r"\{\{(.+?)\}\}", lambda m: str(n[m[1]]), text)
+    """Put the numbers into a text. An unknown name is an error, except in a quick run, which measures less."""
+    out = re.sub(r"\{\{(.+?)\}\}", lambda m: str(n.get(m[1], "not measured") if QUICK else n[m[1]]), text)
     assert "not measured" not in out or QUICK, "a text mentions something that was not measured"
     return out
 
