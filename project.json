@@ -1,0 +1,64 @@
+{
+  "id": "P05",
+  "slug": "pqc-space-dtn",
+  "title": "Post-quantum security for store-and-forward space networks",
+  "tagline": "Which order of security checks keeps real traffic moving when a space relay is flooded with junk?",
+  "question": "What does post-quantum protection cost here, and which order of checks keeps real traffic flowing under overload?",
+  "answer": "Check the signature last. With 100 junk bundles for every real one, 100% of the real messages arrived that way, and 36.5% with the signature check first. Protection adds about 4,696 bytes to every bundle.",
+  "headline": [
+    {
+      "value": "100%",
+      "label": "of real messages arrived at 100 times junk, signature checked last"
+    },
+    {
+      "value": "36.5%",
+      "label": "arrived with the signature checked first"
+    },
+    {
+      "value": "4,696 bytes",
+      "label": "extra in every bundle for post-quantum protection"
+    }
+  ],
+  "steps": [
+    "The rover sends one-time ML-KEM-768 keys ahead",
+    "The ground station encrypts and signs a bundle",
+    "A relay checks size, lifetime and copies, then the neighbour's tag, then the allowance",
+    "The slow ML-DSA-65 check comes last, then the bundle is stored",
+    "The timetable opens a link and the bundle moves on",
+    "The rover checks, decrypts and deletes the key",
+    "A generator overloads relay 1, inside the lab only"
+  ],
+  "stack": [
+    "Python 3.13",
+    "Docker"
+  ],
+  "algorithms": [
+    "ML-KEM-768",
+    "ML-DSA-65",
+    "HMAC-SHA-384",
+    "AES-256-GCM",
+    "HKDF-SHA-512"
+  ],
+  "standards": [
+    "RFC 9171",
+    "RFC 9172",
+    "RFC 9173",
+    "RFC 9964",
+    "FIPS 203",
+    "FIPS 204",
+    "draft-ietf-dtn-bpsec-cose-23"
+  ],
+  "limits": [
+    "The space processor is modelled: one laptop core, made 10, 50 or 200 times slower. No space hardware was tested.",
+    "Bundles and neighbour tags follow published standards. The signature follows a draft that can still change. The ML-KEM encryption inside a bundle is an experiment.",
+    "Links open and close by a timetable and lose nothing. The routes are fixed.",
+    "The overload generator refuses every address outside its lab network, so nothing here measures a real network."
+  ],
+  "tests": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python run.py tests",
+    "date": "2026-12-26"
+  }
+}

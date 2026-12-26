@@ -140,7 +140,7 @@ Now the junk comes from a second neighbour with a valid tag key, and claims to b
 
 The tag now passes, so without an allowance every junk bundle reaches the signature check, and the relay is back at the breaking point of "signature first".
 
-The second column was a surprise. An allowance that looks only at the claimed sender is worse than none: the junk claims to come from the ground station, uses up the ground station's allowance, and then the relay refuses the real ground station. This needs much less junk. With 10 junk bundles for each real one, and a processor only 10 times slower, {{bad_claimed_10_10}}% arrived, against {{bad_none_10_10}}% without any allowance. The claimed sender is not proven until the signature is checked. The neighbour is, as soon as the tag is.
+The second column was a surprise. An allowance that looks only at the claimed sender is worse than none: the junk claims to come from the ground station, uses up the ground station's allowance, and then the relay refuses the real ground station. This needs much less junk. With 10 junk bundles for each real one, and a processor only 10 times slower, {{mean bad_claimed_10_10}}% arrived, against {{mean bad_none_10_10}}% without any allowance. The claimed sender is not proven until the signature is checked. The neighbour is, as soon as the tag is.
 
 ### (c) One-time keys
 
@@ -166,8 +166,15 @@ The same relay code also ran in six containers on two internal networks, with re
 - Links lose nothing and their capacity is fixed. The routes are fixed. There is no routing protocol and no fragmentation.
 - Keys are made fresh for each run and handed out before the start. How a real mission would do that safely is not covered.
 - Python can delete a private key object, but cannot promise that no copy stays in memory.
-- The controller collects every node's accounts at the end. The first plan had a separate collector for that.
 - All traffic stays inside the lab. The generator refuses every address outside 10.77.5.0/24, and refuses to run on a machine that has a route to anywhere else.
+
+## What was left out
+
+- Links that lose or damage bundles, more than one route, and fragments.
+- A separate program that collects the accounts. The contact controller does that.
+- The TCP convergence layer of RFC 9174.
+- A real check of every signature in the {{runs}} large runs: a sample was checked instead.
+- Junk of other sizes, and junk from several neighbours at once.
 
 ## Next steps
 

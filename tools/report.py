@@ -29,7 +29,7 @@ TIMES, MAIN = (1, 10, 100), 50                      # junk for each real bundle,
 def pct(x):
     """98.7 as "98.7". Only a full 100 is shown as 100, and only a true zero as 0."""
     if x in (0, 100):
-        return str(x)
+        return f"{x:.0f}"
     shown = min(max(round(x, 1), 0.1), 99.9)
     return f"{shown:.1f}"
 
@@ -50,6 +50,10 @@ class Results:
     def share(self, *args, **more):
         got = self.shares(*args, **more)
         return got and got[0]
+
+    def mean(self, *args, **more):
+        got = self.shares(*args, **more)
+        return "not measured" if got is None else pct(got[0])
 
     def spread(self, *args, **more):
         got = self.shares(*args, **more)
@@ -94,7 +98,7 @@ def numbers(r, tests, date):
     for key, order in zip(("off", "first", "last", "best"), ORDERS):
         for times in (0, *TIMES):
             for factor in (10, 50, 200):
-                n[f"{key}_{times}_{factor}"] = r.spread(order, times, factor)
+                n[f"{key}_{times}_{factor}"], n[f"mean {key}_{times}_{factor}"] = r.spread(order, times, factor), r.mean(order, times, factor)
         n[key] = pct(r.share(order, 100))
         n[f"{key}_python"] = r.spread(order, 100, profile="python")
     for key, order, by in (("bad_none", "signature last", True), ("bad_claimed", "signature last, allowances", False), ("bad_neighbour", "signature last, allowances", True)):
@@ -102,6 +106,7 @@ def numbers(r, tests, date):
         for times in TIMES:
             for factor in (10, 50, 200):
                 n[f"{key}_{times}_{factor}"] = r.spread(order, times, factor, kind="insider", by_neighbour=by)
+                n[f"mean {key}_{times}_{factor}"] = r.mean(order, times, factor, kind="insider", by_neighbour=by)
     for profile in ("compiled", "python"):
         for step in ("read", "basic", "tag", "allowance", "signature", "forward", "deliver"):
             n[f"{step}_{profile}"] = k.num(round(cost(profile, step), 1 if cost(profile, step) < 100 else 0))
@@ -111,7 +116,7 @@ def numbers(r, tests, date):
             n[f"cap {name} {factor}"] = k.num(round(capacity("compiled", steps, factor, size)))
     for size_, short in ((100, "100"), (10_000, "10k"), (1_000_000, "1m")):
         plain, full = r.protected(size_, "no protection", "bundle"), r.protected(size_, ALL, "bundle")
-        n |= {f"plain_{short}": k.num(plain), f"full_{short}": k.num(full), f"extra_{short}": k.num(full - plain), f"extra_pct_{short}": k.num(round(100 * (full - plain) / plain, 1 if full < 3 * plain else 0)),
+        n |= {f"grows_{short}": k.num(round(full / plain)), f"plain_{short}": k.num(plain), f"full_{short}": k.num(full), f"extra_{short}": k.num(full - plain), f"extra_pct_{short}": k.num(round(100 * (full - plain) / plain, 1 if full < 3 * plain else 0)),
               f"send_{short}": k.num(round(r.protected(size_, ALL, "send_us") / 1000, 2)), f"check_{short}": k.num(round(r.protected(size_, ALL, "check_us") / 1000, 2)),
               f"open_{short}": k.num(round(r.protected(size_, ALL, "open_us") / 1000, 2)), f"link_{short}": k.num(round(r.protected(size_, ALL, "link_ms") - r.protected(size_, "no protection", "link_ms"), 1))}
     n |= {f"{what}_block": k.num(next(v for name, v in r.protection["blocks"].items() if name.startswith(start))) for what, start in
