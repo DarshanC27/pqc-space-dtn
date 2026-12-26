@@ -100,7 +100,7 @@ def numbers(r, tests, date):
             for factor in (10, 50, 200):
                 n[f"{key}_{times}_{factor}"], n[f"mean {key}_{times}_{factor}"] = r.spread(order, times, factor), r.mean(order, times, factor)
         n[key] = pct(r.share(order, 100))
-        n[f"{key}_python"] = r.spread(order, 100, profile="python")
+        n[f"{key}_python"], n[f"mean {key}_python"] = r.spread(order, 100, profile="python"), r.mean(order, 100, profile="python")
     for key, order, by in (("bad_none", "signature last", True), ("bad_claimed", "signature last, allowances", False), ("bad_neighbour", "signature last, allowances", True)):
         n[key] = pct(r.share(order, 100, kind="insider", by_neighbour=by))
         for times in TIMES:
@@ -212,7 +212,7 @@ def results_page(r, n):
                   f"It is seeded: {n['runs']} runs with {n['bundles']} bundles, {n['seeds']} seeds for each setting. In these runs the verdict on a signature is a recorded one, plus the measured time. "
                   f"{n['checked']} bundles were made and checked for real as a sample: {n['wrong']} verdicts were wrong. A small overloaded network gives identical results with real cryptography on every bundle.",
                   "The accounts were checked after every run: every bundle was delivered, dropped with a reason, or still stored."),
-        k.section("Limits", k.raw("<ul>" + "".join(f"<li>{k.esc(t)}</li>" for t in LIMITS) + "</ul>")),
+        k.section("Limits", k.raw("<ul>" + "".join(f"<li>{k.esc(t)}</li>" for t in limits(n)) + "</ul>")),
         project=TITLE, links=[("The story", "story.html"), ("The code", CODE), ("All projects", LAB)], tagline=TAGLINE)
 
 
@@ -221,6 +221,11 @@ LIMITS = ("The space processor is modelled: one laptop core, made 10, 50 or 200 
           "Bundles and neighbour tags follow published standards. The signature follows a draft that can still change. The ML-KEM encryption inside a bundle is an experiment.",
           "Links open and close by a timetable and lose nothing. The routes are fixed.",
           "The overload generator refuses every address outside its lab network, so nothing here measures a real network.")
+
+
+def limits(n):
+    return [LIMITS[0], f"The main results assume compiled code in the relay. With this Python program as it is, {n['mean last_python']}% of the real messages arrive with the signature last, "
+            f"and {n['mean first_python']}% with it first.", *LIMITS[1:]]
 
 
 def project(r, n, tests, date):
@@ -234,7 +239,7 @@ def project(r, n, tests, date):
         "steps": ["The rover sends one-time ML-KEM-768 keys ahead", "The ground station encrypts and signs a bundle", "A relay checks size, lifetime and copies, then the neighbour's tag, then the allowance",
                   "The slow ML-DSA-65 check comes last, then the bundle is stored", "The timetable opens a link and the bundle moves on", "The rover checks, decrypts and deletes the key", "A generator overloads relay 1, inside the lab only"],
         "stack": ["Python 3.13", "Docker"], "algorithms": ["ML-KEM-768", "ML-DSA-65", "HMAC-SHA-384", "AES-256-GCM", "HKDF-SHA-512"],
-        "standards": ["RFC 9171", "RFC 9172", "RFC 9173", "RFC 9964", "FIPS 203", "FIPS 204", "draft-ietf-dtn-bpsec-cose-23"], "limits": list(LIMITS),
+        "standards": ["RFC 9171", "RFC 9172", "RFC 9173", "RFC 9964", "FIPS 203", "FIPS 204", "draft-ietf-dtn-bpsec-cose-23"], "limits": limits(n),
         "tests": {"passed": tests[0], "failed": tests[1], "skipped": tests[2], "command": "python run.py tests", "date": date}}
 
 

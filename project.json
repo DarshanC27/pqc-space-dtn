@@ -50,6 +50,7 @@
   ],
   "limits": [
     "The space processor is modelled: one laptop core, made 10, 50 or 200 times slower. No space hardware was tested.",
+    "The main results assume compiled code in the relay. With this Python program as it is, 28.7% of the real messages arrive with the signature last, and 16.7% with it first.",
     "Bundles and neighbour tags follow published standards. The signature follows a draft that can still change. The ML-KEM encryption inside a bundle is an experiment.",
     "Links open and close by a timetable and lose nothing. The routes are fixed.",
     "The overload generator refuses every address outside its lab network, so nothing here measures a real network."

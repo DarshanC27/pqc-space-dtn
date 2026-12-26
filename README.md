@@ -10,7 +10,7 @@ A simulated space network that protects every bundle with ML-KEM-768 and ML-DSA-
 
 - **Check the signature last.** With 100 junk bundles for every real one, 100% of the real messages arrived when quick checks came first and each sender had an allowance. With the signature check first, 36.5% arrived. With the checks off, 0.8%.
 - **A wrong allowance is worse than none.** When one neighbour with a valid tag key sent the junk, 32.1% arrived without allowances. An allowance for each sender behind each neighbour brought that to 100%. An allowance that believes the sender's name on the bundle brought it down to 2.9%.
-- **It depends on the processor.** These numbers are for one that is 50 times slower than a laptop core. At 10 times slower, every order with checks delivered 100%. At 200 times slower, the best order delivered 60.6%.
+- **It depends on the processor.** These numbers are for one that is 50 times slower than a laptop core. At 10 times slower, every order with checks delivered 100%. At 200 times slower, the best order delivered 60.6%. They also assume compiled code in the relay. With this project's Python program as it is, 28.7% arrive with the signature last and 16.7% with it first.
 - **Protection adds about 4,696 bytes to each bundle**, whatever the payload. A bundle with 100 bytes grows to 25 times its size, and one with 1 MB grows by 0.5%.
 
 ## Run it
