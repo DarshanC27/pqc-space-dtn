@@ -39,8 +39,8 @@ class Results:
         read = lambda name, where=folder: json.loads((where / name).read_text(encoding="utf-8"))
         self.costs, self.protection = read("costs.json", ROOT / "results"), read("protection.json")
         self.overload, self.keys, self.live = read("overload.json"), read("keys.json"), read("live.json")
-        first, *lines = (folder / "tests.txt").read_text(encoding="utf-8").splitlines()
-        self.tests = tuple(int(n) for n in re.findall(r"\d+", first))
+        tests = folder / "tests.txt"
+        self.tests = tuple(int(n) for n in re.findall(r"\d+", tests.read_text(encoding="utf-8").splitlines()[0])) if tests.exists() else (0, 0, 0)
 
     def shares(self, order, times, factor=MAIN, kind="outsider", by_neighbour=True, profile="compiled", what="share", scale=100):
         got = [r[what] * scale for r in self.overload["rows"] if (r["order"], r["times"], r["factor"], r["kind"], r["by_neighbour"], r["profile"])

@@ -112,6 +112,6 @@ def build(n):
               storykit.card(g(0, -120, 1.6, seal()), "Slow gold seal first", f"{n['first']} of 100 letters", "Signature check first"),
               storykit.card(sticker(), "Quick sticker first", f"{n['best']} of 100 letters", "Signature check last, with allowances")])
     end = ("Now you! Which check would you do first?", "One limit: nobody flew to the Moon. The network is simulated, and the slow space processor is a model.",
-           g(-210, 24, .95, d.robot(BLUE, "happy", "up")) + g(0, 24, .95, satellite()) + g(200, 24, 1, rover("happy", True)) + g(-104, 20, .4, letter()) + g(104, 20, .4, letter()),
+           g(-232, 24, .9, d.robot(BLUE, "happy", "up")) + g(-6, -26, .74, satellite()) + g(-6, 26, .36, letter()) + g(226, 24, .9, rover("happy", True)),
            "Dot, Sunny and Rosie wave goodbye.")
     return storykit.story("The Space Post Office", cast, nodes, [s[3] for s in steps], [s[:3] for s in steps], found, end)

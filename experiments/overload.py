@@ -7,15 +7,17 @@ The signature checks in these runs are recorded verdicts plus the measured time 
 take longer and tell nothing new). For every run, a few of its bundles are also made and checked for real.
 Finished runs are kept in results/work, so an interrupted experiment carries on where it stopped.
 """
+import hashlib
 import json
 import random
 import sys
 from collections import Counter
 from multiprocessing import Pool
+from pathlib import Path
 
 import scenario
 from common import RESULTS, RealNodes, out_folder, save
-from spacenet import relay
+from spacenet import contacts, costs, onetime, relay, sim
 from spacenet.costs import Costs
 from spacenet.overload import Forger
 
@@ -54,10 +56,10 @@ def spot_check(kind, seed):
 
 def one(job):
     kind, order, by_neighbour, times, factor, seed, profile = job
-    sim, traffic, _ = scenario.run(order, times, factor, seed, COSTS[profile], SIZES, kind, by_neighbour)
+    done, traffic, _ = scenario.run(order, times, factor, seed, COSTS[profile], SIZES, kind, by_neighbour)
     checked, wrong = spot_check(kind, seed * 1000 + times)
     return {"kind": kind, "order": order, "by_neighbour": by_neighbour, "times": times, "factor": factor, "seed": seed, "profile": profile,
-            **scenario.summary(sim, traffic), "checked_for_real": checked, "wrong_verdicts": wrong}
+            **scenario.summary(done, traffic), "checked_for_real": checked, "wrong_verdicts": wrong}
 
 
 def start(sizes):
@@ -73,7 +75,9 @@ def main():
     jobs.sort(key=lambda j: -j[3])  # the longest runs first
     log = out_folder() / "overload-runs.jsonl" if QUICK else RESULTS / "work" / "overload-runs.jsonl"
     log.parent.mkdir(parents=True, exist_ok=True)
-    basis = json.dumps([sorted(map(str, sizes.items())), Costs.saved().table, scenario.NORMAL], sort_keys=True)
+    # Finished runs count only if nothing that could change them has changed.
+    code = [Path(m.__file__).read_bytes() for m in (scenario, relay, sim, contacts, onetime, costs)]
+    basis = hashlib.sha256(repr([sorted(map(str, sizes.items())), costs.SAVED.read_bytes(), code]).encode()).hexdigest()
     rows = []
     if log.exists():
         first, *rest = log.read_text(encoding="utf-8").splitlines() or [""]

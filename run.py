@@ -1,6 +1,6 @@
 """One command for the whole project (Windows, macOS or Linux; needs Python 3 and Docker).
 
-  python run.py          everything: tests, experiments, the live network, and the pages
+  python run.py all      everything: the live network, the experiments, the tests and the pages
   python run.py quick    the same with small experiments, kept apart in results/work (a few minutes)
   python run.py tests    only the tests, with a short run of the live network
   python run.py report   only rebuild the pages from the saved results
@@ -100,10 +100,12 @@ def main(what):
         quick = ["--quick"] if what == "quick" else []
         out = "results/work" if quick else "results"
         ok = live(f"{out}/live.json")
-        box("tests/run_all.py", *quick, "--live", f"{out}/live.json")
         box("experiments/measure.py", "protection", *quick, cpus="1")
         box("experiments/overload.py", *quick)
         box("experiments/keys.py", *quick)
+        if not quick:
+            box("tools/report.py", cpus="1")  # first the pages, because a test compares them with the results
+        box("tests/run_all.py", *quick, "--live", f"{out}/live.json")
         box("tools/report.py", *quick, cpus="1")
         if not ok:
             sys.exit("The live network ran, but something in it was wrong: see the list above.")

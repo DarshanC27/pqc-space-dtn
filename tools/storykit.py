@@ -117,7 +117,7 @@ svg text { font-family: inherit; }
 .cards h3 { margin: 6px 0 2px; font-size: 25px; }
 .cards p { margin: 0; font-size: 20px; line-height: 1.3; }
 .cards .real { margin-top: 6px; font-size: 15px; color: var(--soft); }
-#found .cards { display: flex; flex-wrap: wrap; justify-content: center; } #found .cards li { flex: 0 1 390px; }
+#found .cards { display: flex; flex-wrap: wrap; justify-content: center; } #found .cards li { flex: 0 1 378px; }
 .cards .big { font-size: 40px; font-weight: 700; line-height: 1.2; }
 .cards .dots { height: 96px; margin: 6px 0; }
 #end svg { max-height: 46vh; }
